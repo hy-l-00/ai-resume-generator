@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-50 text-zinc-900 font-sans;
+  }
+}
+
+.resume-container {
+  @apply max-w-4xl mx-auto bg-white shadow-xl min-h-[297mm] p-8 md:p-12 my-8;
+}
+
+.resume-print-root {
+  @apply w-full;
+}
+
+.resume-paged-stack {
+  @apply space-y-6;
+}
+
+.resume-page {
+  @apply flex justify-center;
+}
+
+.resume-page .resume-container {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0;
+}
+
+.resume-compact {
+  padding: 1.5rem !important;
+}
+
+@media (max-width: 768px) {
+  .resume-container {
+    min-height: auto;
+    margin: 0;
+    padding: 1rem !important;
+    border-radius: 1rem;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  }
+
+  .resume-page .resume-container {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .resume-paged-stack {
+    gap: 1rem;
+  }
+
+  .resume-page {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-container {
+    padding: 0.875rem !important;
+    border-radius: 0.875rem;
+  }
+
+  .resume-compact {
+    padding: 0.75rem !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+  .resume-container,
+  .resume-page .resume-container {
+    margin: 0;
+    box-shadow: none;
+    width: 100%;
+  }
+  .resume-paged-stack {
+    gap: 0;
+  }
+  .resume-page {
+    break-after: page;
+  }
+}
